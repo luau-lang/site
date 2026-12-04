@@ -59,7 +59,7 @@ Based on Luau's type inference, the analysis tool will now flag the incorrect ca
 
 ```
 $ luau-analyze test.luau
-test.luau(7,18): TypeError: Type 'string' could not be converted into 'number'
+./test.luau(8,18): TypeError: Expected this to be 'number', but got 'string'
 ```
 
 ## Annotations
@@ -101,8 +101,9 @@ Oops -- we're returning string values, but we forgot to update the function retu
 
 ```
 $ luau-analyze test.luau
-test.luau(5,9): TypeError: Type 'string' could not be converted into 'boolean'
-test.luau(7,9): TypeError: Type 'string' could not be converted into 'boolean'
+./test.luau(5,16): TypeError: Expected this to be 'boolean', but got 'string'
+./test.luau(7,16): TypeError: Expected this to be 'boolean', but got 'string'
+./test.luau(11,7): LocalUnused: Variable 'result' is never used; prefix with '_' to silence
 ```
 
 The fix is simple; just change the annotation to declare the return type as a string:
@@ -127,10 +128,11 @@ Well, almost - since we declared ``result`` as a boolean, the call site is now f
 
 ```
 $ luau-analyze test.luau
-test.luau(12,10): TypeError: Type 'string' could not be converted into 'boolean'
+./test.luau(12,10): TypeError: Expected this to be 'boolean', but got 'string'
+./test.luau(11,7): LocalUnused: Variable 'result' is never used; prefix with '_' to silence
 ```
 
-If we update the type of the local variable, everything is good. Note that we could also just let Luau infer the type of ``result`` by changing it to the single line version ``local result = ispositive(1)``.
+Updating the type of the local variable fixes the type error. The unused-variable warning remains because the example never reads `result`. Note that we could also just let Luau infer the type of ``result`` by changing it to the single line version ``local result = ispositive(1)``.
 
 ```luau
 --!file test.luau
