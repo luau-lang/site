@@ -12,6 +12,10 @@ appropriately, if necessary. For example, Roblox provides [a rich API to interac
 
 This page documents the available builtin libraries and functions. All of these are accessible by default by any script, assuming the host environment exposes them (which is usually a safe assumption outside of extremely constrained environments).
 
+## Global variables
+
+The standard library sets `_VERSION` to the string `"Luau"`. This value identifies the language and does not include a release number.
+
 ## Global functions
 
 While most library functions are provided as part of a library like `table`, a few global functions are exposed without extra namespacing.
