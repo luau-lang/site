@@ -56,6 +56,7 @@ Sandboxing challenges are [covered in the dedicated section](../sandbox).
 | finalizers for tables | ❌ | no `__gc` support due to sandboxing and performance/complexity |
 | no more fenv for threads or functions | 😞 | we love this, but it breaks compatibility |
 | tables honor the `__len` metamethod | ✔️ | |
+| `table.pack` and `table.unpack` | ✔️ | Luau also keeps the global `unpack` function |
 | hex and `\z` escapes in strings | ✔️ | |
 | support for hexadecimal floats | 🤷‍♀️ | no strong use cases |
 | order metamethods (`__lt`/`__le`) are called for unrelated metatables | ❌ | no strong use cases and more complicated semantics, compatibility and performance implications |
