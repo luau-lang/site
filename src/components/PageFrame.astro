@@ -1,5 +1,6 @@
 ---
 import MobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro'
+import Sidebar from 'virtual:starlight/components/Sidebar';
 import { Image } from 'astro:assets';
 import PageScrollbar from './PageScrollbar.astro';
 
@@ -39,14 +40,14 @@ const footerSections = [
 ---
 
 <div id="page-content" class="page sl-flex">
-	<header class="header"><slot name="header" /></header>
+	<header class:list={['header', { 'homepage-header': isHomepage }]}><slot name="header" /></header>
 	{
-		hasSidebar && (
-			<nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+		(hasSidebar || isHomepage) && (
+			<nav class:list={['sidebar', 'print:hidden', { 'homepage-sidebar': isHomepage }]} aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
 				<MobileMenuToggle />
 				<div id="starlight__sidebar" class="sidebar-pane">
 					<div class="sidebar-content sl-flex">
-						<slot name="sidebar" />
+						{hasSidebar ? <slot name="sidebar" /> : <Sidebar />}
 					</div>
 				</div>
 			</nav>
@@ -104,6 +105,30 @@ const footerSections = [
 </div>
 
 <PageScrollbar />
+
+<script>
+	const menu = document.querySelector(".homepage-sidebar starlight-menu-button");
+	const button = menu?.querySelector("button");
+	if (menu && button) {
+		// Starlight keeps the expanded state on the custom element.
+		const syncExpanded = () => {
+			const expanded = menu.getAttribute("aria-expanded") === "true";
+			button.setAttribute("aria-expanded", String(expanded));
+			for (const region of document.querySelectorAll(
+				"#page-content > .homepage-header, #page-content > .main-frame, #page-content > .footer"
+			)) {
+				region.toggleAttribute("inert", expanded);
+			}
+		};
+		new MutationObserver(syncExpanded).observe(menu, {
+			attributes: true,
+			attributeFilter: ["aria-expanded"],
+		});
+		matchMedia("(min-width: 50rem)").addEventListener("change", (event) => {
+			if (event.matches && menu.getAttribute("aria-expanded") === "true") button.click();
+		});
+	}
+</script>
 
 <style>
 	@layer starlight.core {
@@ -252,7 +277,8 @@ const footerSections = [
 			display: block;
 		}
 
-		:global([data-has-sidebar]) .header {
+		:global([data-has-sidebar]) .header,
+		.homepage-header {
 			padding-inline-end: calc(
 				var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
 			);
@@ -306,8 +332,13 @@ const footerSections = [
 				gap: 4rem;
 			}
 
-			:global([data-has-sidebar]) .header {
+			:global([data-has-sidebar]) .header,
+			.homepage-header {
 				padding-inline-end: var(--sl-nav-pad-x);
+			}
+
+			.homepage-sidebar {
+				display: none;
 			}
 
 			.sidebar-pane {
