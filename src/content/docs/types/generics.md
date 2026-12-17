@@ -14,7 +14,7 @@ type PairWithDefault<T = string> = Pair<T>
 
 local strings: Pair<string> = { first="Hello", second="World" }
 local numbers: Pair<number> = { first=1, second=2 }
--- can just treat PairWithDefault as a type that doesnt have generics because it has all of its generics assigned a default!
+-- can just treat PairWithDefault as a type that doesn't have generics because it has all of its generics assigned a default!
 local more_strings: PairWithDefault = { first = "meow", second = "mrrp" }
 ```
 
