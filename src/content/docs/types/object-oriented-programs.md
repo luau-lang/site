@@ -80,5 +80,3 @@ end
 local account = Account.new("Hina", 500)
 account:deposit(20) -- this still works, and we had autocomplete after hitting `:`!
 ```
-
-Based on feedback, we plan to restrict the types of all functions defined with `:` syntax to [share their self types](https://rfcs.luau.org/shared-self-types.html). This will enable future versions of this code to work without any explicit `self` annotations because it amounts to having type inference make precisely the assumptions we are encoding with annotations here --- namely, that the type of the constructors and the method definitions is intended by the developer to be the same.
