@@ -981,6 +981,23 @@ It is still recommended to keep all numbers in range of the target type.
 Results of converting special number values (inf/nan) to integers are platform-specific.
 
 ```
+function buffer.readvectorf32x2(b: buffer, offset: number): vector
+function buffer.readvectorf32x3(b: buffer, offset: number): vector
+function buffer.readvectorf32x4(b: buffer, offset: number): vector
+```
+
+Used to read two, three, or four (if _4-wide mode_ is enabled) 32-bit floating-point numbers from the buffer at the specified offset into a vector. Equivalent to multiple `buffer.readf32` operations, depending on the functions specified width.
+
+
+```
+function buffer.writevectorf32x2(b: buffer, offset: number, value: vector): ()
+function buffer.writevectorf32x3(b: buffer, offset: number, value: vector): ()
+function buffer.writevectorf32x4(b: buffer, offset: number, value: vector): ()
+```
+
+Used to write the `x`, `y`, `z`, and `w` (if _4-wide mode_ is enabled) components of the given vector as contiguous 32-bit floating-point numbers into the buffer at a specified offset. Equivalent to multiple `buffer.writef32` operations, depending on the functions specified width.
+
+```
 function buffer.readstring(b: buffer, offset: number, count: number): string
 ```
 
