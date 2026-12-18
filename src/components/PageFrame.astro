@@ -106,6 +106,33 @@ const footerSections = [
 
 <PageScrollbar />
 
+<script>
+	const menu = document.querySelector('starlight-menu-button');
+	const button = menu?.querySelector('button');
+	if (menu && button) {
+		// The skip link and page scrollbar sit outside #page-content.
+		const background = document.querySelectorAll(
+			'body > a[href="#_top"], #page-content > :not(.sidebar), page-scrollbar'
+		);
+
+		// Starlight updates the custom element, but the button receives focus.
+		const syncExpanded = () => {
+			const expanded = menu.getAttribute('aria-expanded') === 'true';
+			button.setAttribute('aria-expanded', String(expanded));
+			for (const element of background) element.toggleAttribute('inert', expanded);
+		};
+		new MutationObserver(syncExpanded).observe(menu, {
+			attributes: true,
+			attributeFilter: ['aria-expanded'],
+		});
+
+		// Close through Starlight so it also clears the scroll lock.
+		matchMedia('(min-width: 50rem)').addEventListener('change', ({ matches }) => {
+			if (matches && menu.getAttribute('aria-expanded') === 'true') button.click();
+		});
+	}
+</script>
+
 <style>
 	@layer starlight.core {
 		.page {
