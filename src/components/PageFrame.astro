@@ -106,30 +106,6 @@ const footerSections = [
 
 <PageScrollbar />
 
-<script>
-	const menu = document.querySelector(".homepage-sidebar starlight-menu-button");
-	const button = menu?.querySelector("button");
-	if (menu && button) {
-		// Starlight keeps the expanded state on the custom element.
-		const syncExpanded = () => {
-			const expanded = menu.getAttribute("aria-expanded") === "true";
-			button.setAttribute("aria-expanded", String(expanded));
-			for (const region of document.querySelectorAll(
-				"#page-content > .homepage-header, #page-content > .main-frame, #page-content > .footer"
-			)) {
-				region.toggleAttribute("inert", expanded);
-			}
-		};
-		new MutationObserver(syncExpanded).observe(menu, {
-			attributes: true,
-			attributeFilter: ["aria-expanded"],
-		});
-		matchMedia("(min-width: 50rem)").addEventListener("change", (event) => {
-			if (event.matches && menu.getAttribute("aria-expanded") === "true") button.click();
-		});
-	}
-</script>
-
 <style>
 	@layer starlight.core {
 		.page {
