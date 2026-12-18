@@ -9,19 +9,16 @@ Hello everyone\!
 
 ## Conditional bindings
 
-Checking that a value exists and then using it is an extremely common pattern in Luau code, and it usually means declaring a variable outside the `if` and nesting deeper and deeper. With `if local`, the variable is declared as part of the condition and is only in scope where it can be used:
+With `if local`, you can compute a value, test it, and give it a name in the same line. For example, `tonumber` can return `nil`; the binding is only in scope inside the branch where conversion succeeded:
 
 ```lua
-if local character = player.Character then
-    if local humanoid = character:FindFirstChildWhichIsA("Humanoid") then
-        if local rootPart = humanoid.RootPart then
-            ...
-        end
-    end
+local input = "42"
+if local count = tonumber(input) then
+    print(count + 1)
 end
 ```
 
-The bound variable is type-narrowed (a `string?` becomes a `string`), and `if const` gives you a binding that cannot be reassigned. We also added the same thing to `while`:
+The bound variable is type-narrowed (here, `number?` becomes `number`), and `if const` gives you a binding that cannot be reassigned. We also added the same thing to `while`:
 
 ```lua
 while local job = table.remove(pendingJobs) do
@@ -29,9 +26,7 @@ while local job = table.remove(pendingJobs) do
 end
 ```
 
-Conditional bindings are fully released and available in live experiences and in Studio. For this initial version, a binding takes a single name and a single value, so multiple returns like `if local ok, result = pcall(f)` and compound conditions are not supported yet.
-
-See the [Conditional Bindings RFC](https://github.com/luau-lang/rfcs/blob/if_local/docs/syntax-conditional-bindings.md) and the [DevForum announcement](https://devforum.roblox.com/t/full-release-conditional-bindings-if-local-and-while-local/4918297) for more information.
+A binding takes a single name and a single value. Binding multiple returns, as in `if local ok, result = pcall(f)`, and adding a compound condition are not supported yet. See the [Conditional Bindings RFC](https://rfcs.luau.org/syntax-conditional-bindings.html) for the full syntax.
 
 ## `export` and cyclic requires
 
@@ -48,7 +43,7 @@ You can export top-level variables, constants, functions and types. Luau collect
 
 Exports also make cyclic requires possible. Previously, two modules that required each other produced an error. Now, as long as every module in the cycle uses `export`, they can reference each other, provided that cross-module accesses happen inside functions that run after loading rather than at the top level of the module. We still recommend avoiding cycles where you can, but now you can express them with clear rules and type-checker support instead of lazy `require` calls.
 
-Both features are in Studio Beta under "Luau Modularity" in Studio's Beta Features. See the [export RFC](https://rfcs.luau.org/export-keyword.html), the [cyclic require RFC](https://rfcs.luau.org/support-for-cyclic-requires.html) and the [DevForum post](https://devforum.roblox.com/t/studio-beta-luau-modularity-export-values-and-cyclic-requires/4988432).
+See the [export RFC](https://rfcs.luau.org/export-keyword.html) and the [cyclic require RFC](https://rfcs.luau.org/support-for-cyclic-requires.html) for the design and loading rules.
 
 ## Lute 1.0
 
@@ -69,7 +64,7 @@ Some of the other changes:
 
 ## Classes
 
-A full release of classes is on the horizon in 2027\! They’re not intended to replace tables, but we hope that they can fill the same niche that metatable-based OOP occupies today. We’re still working on some rough edges (mainly some spots in the type system and reaching performance parity with tables), but you can try it out today by enabling the following two flags: `FFlagDebugLuauUserDefinedClasses` and `FFlagDebugLuauUserDefinedClassesRuntime`.   
+Classes are still experimental. They aren’t intended to replace tables; they’re meant as an alternative to writing classes with metatables. We’re still working through some type system details and aiming for performance parity with tables.
 See [the RFC](https://github.com/luau-lang/rfcs/blob/classes-mega-rfc/docs/classes-mega-rfc.md) for more.
 
 ## coroutine.finally
@@ -103,7 +98,6 @@ See the [RFC](https://rfcs.luau.org/function-coroutine-finally.html) for the ful
 * Yielding is now supported inside iterator functions, for example to iterate over the results of an IO-bound operation.  
 * The `math` library has new constants: `math.nan`, `math.e`, `math.phi`, `math.sqrt2` and `math.tau`, alongside the existing `math.pi` and `math.huge`. Comparing against `math.nan` always returns `false`, so use `math.isnan` to check for it. See the [RFC](https://rfcs.luau.org/math-constants.html).  
 * The `const` keyword now has syntax highlighting and autocomplete support in tools.  
-* Runnable code samples from the [Luau Playground](https://play.luau.org/) are now available in the Roblox documentation, and Lute is used to validate them.
 
 ## A new RFC process
 
