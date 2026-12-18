@@ -5,7 +5,7 @@ date: 2026-12-18
 
 Hello everyone\!
 
-2026 was a big year for Luau. In this part of the recap, we'll cover the language, the type system and the ecosystem around it: new syntax, a stable release of Lute and a new way for the community to shape the language. Runtime, compiler and native code generation changes are covered in their own post.
+2026 was a big year for Luau. In this part of the recap, we'll cover the language, the type system and the ecosystem around it: new syntax, a stable release of Lute and a new way for the community to shape the language. For runtime, compiler and native code generation changes, see the [runtime recap](/news/2026-12-18-luau-recap-runtime-2026/).
 
 ## Conditional bindings
 
@@ -96,7 +96,7 @@ See the [RFC](https://rfcs.luau.org/function-coroutine-finally.html) for the ful
 ## Other language changes
 
 * Yielding is now supported inside iterator functions, for example to iterate over the results of an IO-bound operation.  
-* The `math` library has new constants: `math.nan`, `math.e`, `math.phi`, `math.sqrt2` and `math.tau`, alongside the existing `math.pi` and `math.huge`. Comparing against `math.nan` always returns `false`, so use `math.isnan` to check for it. See the [RFC](https://rfcs.luau.org/math-constants.html).  
+* The `math` library has new constants: `math.nan`, `math.e`, `math.phi`, `math.sqrt2` and `math.tau`, alongside the existing `math.pi` and `math.huge`. Use `math.isnan(x)` to check for NaN; `x == math.nan` is always false. See the [RFC](https://rfcs.luau.org/math-constants.html).  
 * The `const` keyword now has syntax highlighting and autocomplete support in tools.  
 
 ## A new RFC process
