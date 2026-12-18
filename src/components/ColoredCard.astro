@@ -58,12 +58,14 @@ const { icon, title, color } = Astro.props;
 			font-size: clamp(var(--sl-text-sm), calc(0.5rem + 1vw), var(--sl-text-body));
 		}
 
+		.card-colored .body :global(a),
+		.card-colored .body :global(a:hover) {
+			color: var(--color-gray-950);
+		}
+
 		/* dark theme for colored cards */
 		:root
 		{
-		    .card-colored {
-				--sl-color-text-accent: var(--color-extended-blue-400);
-			}
     	    .card-colored.card-bg-red {
     			background-color: var(--color-extended-red-700);
     			--sl-card-border: var(--color-extended-red-600);
@@ -99,9 +101,6 @@ const { icon, title, color } = Astro.props;
 		/* light theme for colored cards */
 		:root[data-theme='light']
 		{
-    		.card-colored {
-    		  --sl-color-text-accent: var(--color-extended-blue-700);
-    		}
     	    .card-colored.card-bg-red {
     			background-color: var(--color-extended-red-600);
     			--sl-card-border: var(--color-extended-red-1000);
