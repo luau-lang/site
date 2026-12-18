@@ -7,13 +7,13 @@ Hello everyone\!
 
 Another year of Luau development has passed and we got a lot of progress and changes across different Luau runtime parts.
 
-Luau C API updates, compiler and native code generation improvements, new runtime code optimization pipelines and built-in library additions await\!
+This recap covers the Luau C API, compiler and native code generation improvements, runtime optimizations and built-in library additions. For syntax, types and tooling, see the [language recap](/news/2026-12-18-luau-recap-language-2026/).
 
 ## Updated libraries and functions
 
 [coroutine.finally](https://rfcs.luau.org/function-coroutine-finally.html) function was added to extend the `coroutine` library with support for finalizer callbacks.
 
-Our biggest library addition this year, read all the details about it in the RFC.
+See the [language recap](/news/2026-12-18-luau-recap-language-2026/) for a usage example and the C API section below for embedding support.
 
 New `math` library constants were introduced: `math.nan`, `math.e`, `math.phi`, `math.sqrt2` and `math.tau`.
 
@@ -84,7 +84,7 @@ Additionally, when native code generation requires a VM exit (for example, to th
 
 We heard a lot of feedback and reduced lots of cases where native lowering failed to compile on the value spill limit.
 
-Aside from optimizations, we have added support for running in environments with Pointer Authentication enabled and a lot of bugs, miscompilations and VM disagreements.
+We added support for running in environments with Pointer Authentication enabled. We also fixed bugs, including miscompilations and places where native code behaved differently from the VM.
 
 ## Runtime changes and improvements
 
@@ -95,7 +95,7 @@ Let's first get individual optimizations out of the way:
 - improved performance of table rehash, especially in mixed tables  
 - improved performance of `string.split` and `string.gsub`  
 - improved performance of `table.find`, `table.create` and `table.clear`  
-- reduced overhead of `pcall`/`xpcall` making most call scenarios around 2x faster
+- reduced call overhead for `pcall` and `xpcall`
 
 We introduced a lot of C API functions this year and we recommend looking at [C API documentation](https://luau.org/api/) for details.
 
@@ -128,7 +128,7 @@ We have introduced a system for accelerated userdata field access and namecalls.
 
 For reading specific fields, we have also added the `lua_registeruserdatadirectfieldget` system to register a direct limited field handler for additional speedup.
 
-We added a new API for embedder-defined userdata mark functions. Using `lua_setuserdatamark` it is not possible to track references which are held by native code without introducing uncollectable object cycles. `lua_weakref`, `lua_weakunref` and `lua_getweakref` are added to manage a new kind of references rooted in the registry as weak reference.
+We added a new API for embedder-defined userdata mark functions. With `lua_setuserdatamark`, the garbage collector can notify the embedder when it marks a tagged userdata, so the embedder can mark the corresponding native object as reachable. `lua_weakref`, `lua_weakunref` and `lua_getweakref` are added to manage a new kind of references rooted in the registry as weak reference.
 
 Finally, more miscellaneous changes that are getting hard to categorize:
 
