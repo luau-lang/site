@@ -98,6 +98,29 @@ end
 square(5)
 ```
 
+Secondarily, `@noinline` can be used to guide the compiler's inliner to prevent cold paths (code blocks that rarely run) from being inlined, and instead letting hot paths (code blocks that often run) benefit from inlining, reducing bytecode size and marginally improving performance.
+
+```luau
+--!optimize 2
+
+@noinline
+local function handleError(malformedInput: number): never
+    error(`Expected given number to be between -1 and 1, but got {malformedInput} instead.`)
+end
+
+local function handleProcess(input: number): vector
+    return vector.create(input, input, input)
+end
+
+local function uniformVector(scale: number): vector
+    if scale < -1 or scale > 1 then
+        return handleError(scale) -- Cold path (doesn't inline due to being marked with '@noinline')
+    else
+        return handleProcess(scale) -- Hot path (inlines)
+    end
+end
+```
+
 ## Attributes with parameters
 
 The `@[name(...)]` syntax is used for attributes that accept parameters. Parameters are literal values — `nil`, booleans, numbers, strings, or table constructors. Multiple attributes can be grouped inside a single `@[]`:
