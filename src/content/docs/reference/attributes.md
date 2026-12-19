@@ -77,7 +77,7 @@ If the deprecated function is a member of a table or class, the warning message 
 
 `@noinline` informs the compiler that the marked function should never be inlined. This attribute can be especially useful for debugging and logging without having to lower a modules optimization level.
 
-Without `@noinline`, [`debug.traceback`](../library#debug-library) and [`debug.info`](../library#debug-library) can give unexpected or shallow results, especially when [optimization level 2](../performance/#function-inlining-and-loop-unrolling) is enabled. This is due to inlined functions not populating the call stack, which causes the aforementioned debugging functions being unable to know about the callees.
+[`debug.traceback`](../library#debug-library) and [`debug.info`](../library#debug-library) can sometimes give unexpected or shallow results, especially when [optimization level 2](../performance/#function-inlining-and-loop-unrolling) is enabled. This is due to inlined functions not populating the call stack, which causes the aforementioned debugging functions being unable to read inlined callees, resulting in seemingly incorrect output. `@noinline` can prevent this by specifying the functions to never be inlined.
 
 ```luau
 --!optimize 2
@@ -94,11 +94,11 @@ local function square(n: number): number
 end
 
 -- This statement prints the whole stack trace!
--- Without '@noinline', the stack trace would've only been populated by the top-most caller, the module body
+-- Without '@noinline', the stack trace would've only been populated by the top-most caller, which is the module body
 square(5)
 ```
 
-Secondarily, `@noinline` can be used to guide the compiler's inliner to prevent cold paths (code blocks that rarely run) from being inlined, and instead letting hot paths (code blocks that often run) benefit from inlining, reducing bytecode size and marginally improving performance.
+Secondarily, `@noinline` can be used to guide the compiler's inliner to prevent cold paths (code blocks that rarely run) from being inlined, and instead letting hot paths (code blocks that often run) benefit from inlining, reducing compiled bytecode size and marginally improving runtime performance.
 
 ```luau
 --!optimize 2
