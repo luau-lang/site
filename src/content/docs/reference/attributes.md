@@ -73,6 +73,31 @@ Both parameters are optional. The resulting warning messages follow this format:
 
 If the deprecated function is a member of a table or class, the warning message uses `Member 'class.func' is deprecated` instead of `Function 'func' is deprecated`.
 
+## `@noinline`
+
+`@noinline` informs the compiler that the marked function should never be inlined. This attribute can be especially useful for debugging and logging without having to lower a modules optimization level.
+
+Without `@noinline`, [`debug.traceback`](../library#debug-library) and [`debug.info`](../library#debug-library) can give unexpected or shallow results, especially when [optimization level 2](../performance/#function-inlining-and-loop-unrolling) is enabled. This is due to inlined functions not populating the call stack, which causes the aforementioned debugging functions being unable to know about the callees.
+
+```luau
+--!optimize 2
+
+@noinline
+local function multiply(n1: number, n2: number): number
+    print(debug.traceback("'multiply' function callstack:")) -- For debugging this example computation
+    return n1 * n2
+end
+
+@noinline
+local function square(n: number): number
+    return multiply(n, n)
+end
+
+-- This statement prints the whole stack trace!
+-- Without '@noinline', the stack trace would've only been populated by the top-most caller, the module body
+square(5)
+```
+
 ## Attributes with parameters
 
 The `@[name(...)]` syntax is used for attributes that accept parameters. Parameters are literal values — `nil`, booleans, numbers, strings, or table constructors. Multiple attributes can be grouped inside a single `@[]`:
