@@ -1133,6 +1133,12 @@ vector.clamp(vec: vector, min: vector, max: vector): vector
 Applies `math.clamp` to every component of the input vector. Includes the fourth component in _4-wide mode_.
 
 ```
+vector.lerp(vec1: vector, vec2: vector, t: number): vector
+```
+
+Applies `math.lerp` to the corresponding components of the input vectors using factor `t`. Includes the fourth component in _4-wide mode_.
+
+```
 vector.max(...: vector): vector
 ```
 
