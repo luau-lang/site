@@ -304,7 +304,6 @@ Luau has the following value types, represented as `lua_Type` enumeration consta
 * `LUA_TBOOLEAN` - a `boolean` value
 * `LUA_TLIGHTUSERDATA` - a light userdata value
 * `LUA_TNUMBER` - a `number` value, representing a double type
-* `LUA_TINTEGER` - an `integer` value, representing a 64-bit integer type
 * `LUA_TVECTOR` - a `vector` value, representing a 3 or 4 component (LUA_VECTOR_SIZE) type
 * `LUA_TSTRING` - a `string` value
 * `LUA_TTABLE` - a `table` value
@@ -327,7 +326,7 @@ Returns the type of the value at the index.
 const char* lua_typename(lua_State* L, int tp);
 ```
 
-Returns the name for the type based on type tag `tp`, which is one of `"nil"`, `"boolean"`, `"number"`, `"integer"`, `"vector"`, `"string"`, `"table"`, `"function"`, `"userdata"`, `"thread"`, `"buffer"`, `"class"` ([experimental](#classes-experimental)) or `"object"` ([experimental](#classes-experimental)).
+Returns the name for the type based on type tag `tp`, which is one of `"nil"`, `"boolean"`, `"number"`, `"vector"`, `"string"`, `"table"`, `"function"`, `"userdata"`, `"thread"`, `"buffer"`, `"class"` ([experimental](#classes-experimental)) or `"object"` ([experimental](#classes-experimental)).
 `"no value"` is returned if the type tag corresponds to a missing value (see `lua_isnone`).
 
 ```c
@@ -391,12 +390,6 @@ int lua_isnumber(lua_State* L, int idx);
 ```
 
 Returns 1 if the value at the index is a number or a string convertible to a number.
-
-```c
-int lua_isinteger64(lua_State* L, int idx);
-```
-
-Returns 1 if the value at the index is a 64-bit integer.
 
 ```c
 int lua_isnone(lua_State* L, int idx);
@@ -475,15 +468,6 @@ unsigned lua_tounsigned(lua_State* L, int idx);
 Same as `lua_tounsignedx` but does not provide information if the conversion was successful.
 
 ```c
-int64_t lua_tointeger64(lua_State* L, int idx, int* isinteger);
-```
-
-Converts value at the index to a 64-bit integer number.
-If the value at the index is not an `integer`, returns `0`.
-
-* `isinteger` - when not a `nullptr`, set to 1 when conversion was successful and 0 otherwise
-
-```c
 void lua_pushnil(lua_State* L);
 ```
 
@@ -513,12 +497,6 @@ void lua_pushunsigned(lua_State* L, unsigned n);
 ```
 
 Places a `number` value on top of the stack, converting the 32-bit unsigned integer `n` into a double.
-
-```c
-void lua_pushinteger64(lua_State* L, int64_t n);
-```
-
-Places an `integer` value on top of the stack with the exact value of the 64-bit integer `n`.
 
 ```c
 int luaL_checkboolean(lua_State* L, int narg);
@@ -577,20 +555,6 @@ unsigned luaL_optunsigned(lua_State* L, int narg, unsigned def);
 
 Checks for an optional `number` argument (or a string convertible to a `number`), if the argument is not provided or `nil`, returns the `def` value, otherwise calls `luaL_checkunsigned`.
 Returns the unsigned number value (truncating towards 0).
-
-```c
-int64_t luaL_checkinteger64(lua_State* L, int narg);
-```
-
-Checks for an `integer` argument, and throws an invalid argument type error otherwise.
-Returns the 64-bit integer value.
-
-```c
-int64_t luaL_optinteger64(lua_State* L, int narg, int64_t def);
-```
-
-Checks for an optional `integer` argument, if the argument is not provided or `nil`, returns the `def` value, otherwise calls `luaL_checkinteger64`.
-Returns the 64-bit integer value.
 
 ## Strings
 
@@ -1543,12 +1507,6 @@ void lua_userdatadirectfield_setboolean(void* result, int b);
 ```
 
 Set a `boolean` return value.
-
-```c
-void lua_userdatadirectfield_setinteger64(void* result, int64_t n);
-```
-
-Set an `integer` return value.
 
 ```c
 void lua_userdatadirectfield_setnil(void* result);
@@ -2602,13 +2560,6 @@ int luaopen_vector(lua_State* L);
 ```
 
 Initializes the [`vector` library](../library#vector-library).
-
-```c
-#define LUA_INTLIBNAME "integer"
-int luaopen_integer(lua_State* L);
-```
-
-Initializes the [`integer` library](../library#integer-library).
 
 ```c
 void luaL_openlibs(lua_State* L);
