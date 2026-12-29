@@ -59,7 +59,7 @@ Based on Luau's type inference, the analysis tool will now flag the incorrect ca
 
 ```
 $ luau-analyze test.luau
-test.luau(7,18): TypeError: Type 'string' could not be converted into 'number'
+test.luau(8,18): TypeError: Type 'string' could not be converted into 'number'
 ```
 
 ## Annotations
