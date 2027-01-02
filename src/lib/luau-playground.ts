@@ -38,7 +38,8 @@ export function encodeFiles(files: Record<string, string>, activeFile: string, s
  * - 2px: fudge factor for sub-pixel rounding
  */
 export function calculateHeight(files: Record<string, string>): string {
-  const activeFile = Object.keys(files)[0] || 'main.luau';
+  const names = Object.keys(files);
+  const activeFile = names[0] || 'main.luau';
   const content = files[activeFile] || '';
   const lineCount = content.split('\n').length;
 
@@ -48,7 +49,13 @@ export function calculateHeight(files: Record<string, string>): string {
   const fudge = 2;
 
   const height = topBar + verticalPadding + (lineCount * lineHeight) + fudge;
-  return `${Math.ceil(height)}px`;
+
+  // Keep two lines visible when the playground opens its output panel.
+  // Reserve one extra line for a horizontal scrollbar on long examples.
+  const outputHeight = 120;
+  const tabBar = names.length > 1 ? topBar : 0;
+  const minimum = tabBar + verticalPadding + 3 * lineHeight + outputHeight + fudge;
+  return `${Math.ceil(Math.max(height, minimum))}px`;
 }
 
 /**
