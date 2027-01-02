@@ -439,15 +439,14 @@ function table.insert<V>(t: {V}, i: number, v: V)
 ```
 
 When using a two-argument version, appends the value to the array portion of the table (equivalent to `t[#t+1] = v`).
-When using a three-argument version, inserts the value at index `i` and shifts values at indices after that by 1. `i` should be in `[1..#t]` range.
+With three arguments, stores `v` at index `i`. If `i` is in `[1..#t]`, first shifts the elements at indices `[i..#t]` up by one. Using `#t + 1` appends `v`.
 
 ```
 function table.remove<V>(t: {V}, i: number?): V?
 ```
 
 Removes element `i` from the table and shifts values at indices after that by 1. If `i` is not specified, removes the last element of the table.
-`i` should be in `[1..#t]` range.
-Returns the value of the removed element, or `nil` if no element was removed (e.g. table was empty).
+Returns the removed value. If `i` is outside `[1..#t]` (including when `t` is empty), removes nothing and returns no values. In a single-value context this yields `nil`.
 
 ```
 function table.sort<V>(t: {V}, f: ((V, V) -> boolean)?)
@@ -470,10 +469,10 @@ Returns all values of `a` with indices in `[f..t]` range. `f` defaults to 1 and 
 Note that if you want to unpack varargs packed with `table.pack` you have to specify the index fields because `table.unpack` doesn't automatically use the `n` field that `table.pack` creates. Example usage for packed varargs: `table.unpack(args, 1, args.n)`
 
 ```
-function table.move<V>(a: {V}, f: number, t: number, d: number, tt: {V}?)
+function table.move<V>(a: {V}, f: number, t: number, d: number, tt: {V}?): {V}
 ```
 
-Copies elements in range `[f..t]` from table `a` to table `tt` if specified and `a` otherwise, starting from the index `d`.
+Copies elements in range `[f..t]` from table `a` to the destination table starting at index `d`. Returns the destination table, which is `tt` if specified and `a` otherwise.
 
 ```
 function table.create<V>(n: number, v: V?): {V}
